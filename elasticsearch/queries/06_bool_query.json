@@ -1,0 +1,15 @@
+{
+  "query": {
+    "bool": {
+      "must": [
+        { "match": { "league_name": "Premier League" } }
+      ],
+      "filter": [
+        { "term":  { "match_status": "FT" } },
+        { "range": { "home_goals":   { "gte": 3 } } }
+      ]
+    }
+  },
+  "sort": [{ "@timestamp": "desc" }],
+  "size": 20
+}

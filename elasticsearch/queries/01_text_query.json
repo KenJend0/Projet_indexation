@@ -1,0 +1,11 @@
+{
+  "query": {
+    "multi_match": {
+      "query": "Manchester United",
+      "fields": ["home_team", "away_team", "message"],
+      "type": "best_fields"
+    }
+  },
+  "sort": [{ "@timestamp": "desc" }],
+  "size": 50
+}

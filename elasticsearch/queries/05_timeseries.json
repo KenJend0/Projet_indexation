@@ -1,0 +1,14 @@
+{
+  "size": 0,
+  "aggs": {
+    "matchs_par_mois": {
+      "date_histogram": {
+        "field": "@timestamp",
+        "calendar_interval": "month"
+      },
+      "aggs": {
+        "nb_matchs": { "value_count": { "field": "fixture_id" } }
+      }
+    }
+  }
+}

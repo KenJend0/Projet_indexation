@@ -1,0 +1,15 @@
+{
+  "size": 0,
+  "query": {
+    "term": { "match_status": "FT" }
+  },
+  "aggs": {
+    "buts_par_journee": {
+      "terms": { "field": "league_round", "size": 40 },
+      "aggs": {
+        "moy_buts_domicile": { "avg": { "field": "home_goals" } },
+        "moy_buts_exterieur": { "avg": { "field": "away_goals" } }
+      }
+    }
+  }
+}

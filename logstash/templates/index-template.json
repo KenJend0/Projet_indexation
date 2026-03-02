@@ -1,0 +1,84 @@
+{
+  "index_patterns": ["football-*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "index.max_ngram_diff": 15,
+      "analysis": {
+        "analyzer": {
+          "text_analyzer": {
+            "type": "custom",
+            "tokenizer": "standard",
+            "filter": ["lowercase", "asciifolding"]
+          },
+          "ngram_analyzer": {
+            "type": "custom",
+            "tokenizer": "edge_ngram_tokenizer",
+            "filter": ["lowercase"]
+          }
+        },
+        "tokenizer": {
+          "edge_ngram_tokenizer": {
+            "type": "edge_ngram",
+            "min_gram": 2,
+            "max_gram": 15,
+            "token_chars": ["letter", "digit"]
+          }
+        }
+      }
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp":    { "type": "date" },
+        "fixture_id":    { "type": "integer" },
+
+        "match_status":  { "type": "keyword" },
+        "result":        { "type": "keyword" },
+
+        "league_id":     { "type": "integer" },
+        "league_season": { "type": "integer" },
+        "league_round":  { "type": "keyword" },
+        "league_country":{ "type": "keyword" },
+        "league_name": {
+          "type": "text",
+          "analyzer": "text_analyzer",
+          "fields": {
+            "keyword": { "type": "keyword" }
+          }
+        },
+
+        "home_team": {
+          "type": "text",
+          "analyzer": "text_analyzer",
+          "fields": {
+            "keyword": { "type": "keyword" },
+            "ngram":   { "type": "text", "analyzer": "ngram_analyzer" }
+          }
+        },
+        "away_team": {
+          "type": "text",
+          "analyzer": "text_analyzer",
+          "fields": {
+            "keyword": { "type": "keyword" }
+          }
+        },
+
+        "home_goals": { "type": "integer" },
+        "away_goals": { "type": "integer" },
+
+        "referee":    { "type": "keyword" },
+        "venue_name": { "type": "keyword" },
+        "venue_city": { "type": "keyword" },
+
+        "message": {
+          "type": "text",
+          "analyzer": "text_analyzer",
+          "fields": {
+            "keyword": { "type": "keyword" }
+          }
+        }
+      }
+    }
+  }
+}

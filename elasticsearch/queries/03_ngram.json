@@ -1,0 +1,13 @@
+{
+  "query": {
+    "match": {
+      "home_team.ngram": "ars"
+    }
+  },
+  "highlight": {
+    "fields": {
+      "home_team.ngram": {}
+    }
+  },
+  "size": 20
+}
